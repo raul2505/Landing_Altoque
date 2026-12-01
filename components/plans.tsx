@@ -3,6 +3,7 @@ import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section_heading'
 import { buttonVariants } from '@/components/ui/button'
 import { plans } from '@/data/mock_data'
+import { registrationUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 export function PlansSection() {
@@ -65,15 +66,14 @@ export function PlansSection() {
                   ))}
                 </ul>
                 <a
-                  href="#contacto"
+                  href={registrationUrl}
                   className={cn(
                     buttonVariants({ variant: plan.featured ? 'secondary' : 'default' }),
                     'h-12 rounded-xl text-base font-semibold',
                     plan.featured ? 'bg-white text-primary hover:bg-cream' : 'hover:bg-brand',
                   )}
                 >
-                  Empezar gratis
-                  <span className="sr-only">{` con el plan ${plan.name}`}</span>
+                  Crear mi restaurante
                 </a>
               </article>
             </Reveal>
@@ -81,7 +81,7 @@ export function PlansSection() {
         </div>
 
         <p className="mt-12 text-center text-base font-medium text-brand">
-          Prueba gratis 30 días · Sin equipos · Sin contrato.
+          Sin equipos · Sin contrato.
         </p>
       </div>
     </section>

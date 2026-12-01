@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { ArrowRight, CheckCircle2, ChefHat, PlayCircle } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { heroBadges } from '@/data/mock_data'
+import { registrationUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
@@ -32,13 +33,13 @@ export function Hero() {
           </p>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <a
-              href="#contacto"
+              href={registrationUrl}
               className={cn(
                 buttonVariants(),
                 'h-12 rounded-xl px-6 text-base font-semibold shadow-lg shadow-primary/25 hover:bg-brand',
               )}
             >
-              Prueba gratis 30 días
+              Crear mi restaurante
               <ArrowRight className="size-5" aria-hidden="true" />
             </a>
             <a

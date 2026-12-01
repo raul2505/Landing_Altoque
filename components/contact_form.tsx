@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, ChevronDown, Loader2, MessageCircle, Send } from 'lucide-react'
 import { ErrorState } from '@/components/error_state'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { tableOptions } from '@/data/mock_data'
+import { registrationUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 type FormValues = {
@@ -95,13 +96,13 @@ export function ContactForm() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:px-6 lg:grid-cols-5 lg:gap-14">
         <div className="flex flex-col gap-5 lg:col-span-2 lg:pt-6">
           <span className="w-fit rounded-full bg-accent px-3 py-1 text-sm font-semibold tracking-wide text-primary uppercase">
-            Prueba gratis
+            Contacto
           </span>
           <h2 id="contacto-title" className="text-balance text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
             Activa AlToque en tu restaurante
           </h2>
           <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
-            Déjanos tus datos y te escribimos por WhatsApp para cargar tu carta, generar tus QR y capacitar a tu equipo.
+            Puedes explorar el formulario de demostración con datos ficticios o crear tu restaurante con una cuenta de Google.
           </p>
           <ul className="flex flex-col gap-3 text-base font-medium text-foreground">
             {['30 días gratis, sin tarjeta', 'Sin comprar equipos', 'Listo en un día', 'Sin contrato'].map((item) => (
@@ -119,17 +120,17 @@ export function ContactForm() {
               <span className="inline-flex size-16 items-center justify-center rounded-2xl bg-success/10 text-success">
                 <MessageCircle className="size-8" aria-hidden="true" />
               </span>
-              <h3 className="text-2xl font-bold text-foreground">¡Gracias!</h3>
+              <h3 className="text-2xl font-bold text-foreground">Simulación completada</h3>
               <p className="max-w-sm text-base leading-relaxed text-muted-foreground">
-                Te contactaremos por WhatsApp para activar tu prueba gratis.
+                Tus datos no se enviaron. Para empezar, crea tu restaurante.
               </p>
               <Button variant="outline" onClick={reset} className="h-11 rounded-xl px-5 font-semibold text-brand">
-                Enviar otra solicitud
+                Probar de nuevo
               </Button>
             </div>
           ) : status === 'error' ? (
             <div className="flex flex-col items-center">
-              <ErrorState description="No pudimos enviar tu solicitud. Intenta nuevamente." onRetry={send} />
+              <ErrorState description="El formulario simuló un error. Puedes intentarlo de nuevo." onRetry={send} />
               <button
                 type="button"
                 onClick={() => setStatus('idle')}
@@ -247,12 +248,12 @@ export function ContactForm() {
                   {status === 'submitting' ? (
                     <>
                       <Loader2 className="size-5 animate-spin" aria-hidden="true" />
-                      Enviando tu solicitud...
+                      Simulando el envío...
                     </>
                   ) : (
                     <>
                       <Send className="size-5" aria-hidden="true" />
-                      Solicitar prueba gratis
+                      Simular el envío
                     </>
                   )}
                 </Button>
@@ -260,11 +261,17 @@ export function ContactForm() {
                   Formulario de demostración: no se envían datos a ningún servidor.
                 </p>
                 <p className="sr-only" aria-live="polite">
-                  {status === 'submitting' ? 'Enviando tu solicitud' : ''}
+                  {status === 'submitting' ? 'Simulando el envío' : ''}
                 </p>
               </div>
             </form>
           )}
+          <a
+            href={registrationUrl}
+            className={cn(buttonVariants({ variant: 'outline' }), 'mt-6 h-12 w-full rounded-xl text-base font-semibold text-brand')}
+          >
+            O crea tu restaurante ahora
+          </a>
         </div>
       </div>
     </section>

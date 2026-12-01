@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { buttonVariants } from '@/components/ui/button'
 import { navLinks } from '@/data/mock_data'
+import { loginUrl, registrationUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 export function Navbar() {
@@ -38,18 +39,18 @@ export function Navbar() {
     >
       <nav
         aria-label="Navegación principal"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:px-6"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 md:px-6"
       >
-        <a href="#inicio" aria-label="AlToque, ir al inicio" className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+        <a href="#inicio" aria-label="AlToque, ir al inicio" className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
           <Logo />
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center xl:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-brand focus-visible:outline-2 focus-visible:outline-primary"
+                className="block rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-brand focus-visible:outline-2 focus-visible:outline-primary"
               >
                 {link.label}
               </a>
@@ -57,15 +58,21 @@ export function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
-            href="#contacto"
+            href={loginUrl}
+            className="rounded-lg px-2 py-2 text-sm font-semibold whitespace-nowrap text-brand transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            Iniciar sesión
+          </a>
+          <a
+            href={registrationUrl}
             className={cn(
               buttonVariants(),
               'hidden h-10 rounded-xl px-4 font-semibold shadow-sm hover:bg-brand sm:inline-flex',
             )}
           >
-            Prueba gratis
+            Crear mi restaurante
           </a>
           <button
             type="button"
@@ -73,7 +80,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-            className="inline-flex size-10 items-center justify-center rounded-xl text-brand transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-xl text-brand transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary xl:hidden"
           >
             {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
           </button>
@@ -83,7 +90,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-border bg-white lg:hidden"
+        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-white xl:hidden"
       >
         <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
           {navLinks.map((link) => (
@@ -97,13 +104,13 @@ export function Navbar() {
               </a>
             </li>
           ))}
-          <li className="pt-2">
+          <li className="pt-2 sm:hidden">
             <a
-              href="#contacto"
+              href={registrationUrl}
               onClick={() => setOpen(false)}
               className={cn(buttonVariants(), 'h-12 w-full rounded-xl text-base font-semibold hover:bg-brand')}
             >
-              Prueba gratis
+              Crear mi restaurante
             </a>
           </li>
         </ul>
