@@ -2,7 +2,7 @@ import { TrendingDown } from 'lucide-react'
 import { Card } from '@/components/card'
 import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section_heading'
-import { problems, problemStat } from '@/data/mock_data'
+import { problems } from '@/data/mock_data'
 
 export function ProblemSection() {
   return (
@@ -35,9 +35,9 @@ export function ProblemSection() {
             </span>
             <p className="text-pretty text-lg leading-relaxed md:text-xl">
               <strong className="font-heading text-3xl font-bold text-highlight md:text-4xl">
-                {`El ${problemStat.value}`}
+                En hora punta
               </strong>{' '}
-              {problemStat.text}
+              una comanda perdida retrasa la atención de toda la mesa.
             </p>
           </div>
         </Reveal>

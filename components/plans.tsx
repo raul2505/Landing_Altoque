@@ -36,7 +36,7 @@ export function PlansSection() {
               >
                 {plan.featured ? (
                   <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-highlight px-4 py-1 text-xs font-bold tracking-wider text-foreground uppercase shadow">
-                    Más elegido
+                    Plan destacado
                   </span>
                 ) : null}
                 <div className="flex flex-col gap-1">
