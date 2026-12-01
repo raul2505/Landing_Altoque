@@ -10,7 +10,7 @@ export function HowItWorks() {
           id="como-funciona-title"
           eyebrow="Cómo funciona"
           title="Del QR al pago en 5 pasos"
-          description="Todo ocurre desde el celular del comensal, conectado en tiempo real con tu equipo."
+          description="Así funciona el pedido en mesa. Para llevar, el cliente escanea el QR del mostrador y paga antes de que el pedido pase a cocina."
         />
 
         <ol className="relative grid gap-6 lg:grid-cols-5 lg:gap-4">
