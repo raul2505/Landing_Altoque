@@ -10,7 +10,9 @@ import { ImpactSection } from '@/components/impact_section'
 import { Navbar } from '@/components/navbar'
 import { PlansSection } from '@/components/plans'
 import { ProblemSection } from '@/components/problem_section'
+import { SecuritySection } from '@/components/security_section'
 import { SolutionSection } from '@/components/solution_section'
+import { ToquiSection } from '@/components/toqui_section'
 import { ValuesSection } from '@/components/value_section'
 
 export default function Page() {
@@ -25,6 +27,8 @@ export default function Page() {
         <Carousel />
         <BenefitsSection />
         <FeaturesSection />
+        <ToquiSection />
+        <SecuritySection />
         <ValuesSection />
         <ImpactSection />
         <PlansSection />
