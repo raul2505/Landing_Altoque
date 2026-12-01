@@ -13,12 +13,12 @@ export function BenefitsSection() {
         <SectionHeading
           id="beneficios-title"
           eyebrow="Beneficios"
-          title="Gana el dueño, el comensal y el mesero"
+          title="Beneficios para todo el restaurante"
         />
 
         <Reveal>
           <Tabs defaultValue={benefits[0].id} className="items-center gap-8">
-            <TabsList className="h-auto! w-full max-w-md gap-1 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-border">
+            <TabsList className="grid h-auto! w-full max-w-lg grid-cols-2 gap-1 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-border sm:grid-cols-4">
               {benefits.map((group) => {
                 const Icon = group.icon
                 return (
@@ -39,7 +39,7 @@ export function BenefitsSection() {
                 <div className="grid gap-6 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-border md:grid-cols-5 md:p-10">
                   <div className="flex flex-col gap-3 md:col-span-2">
                     <span className="text-sm font-semibold tracking-wider text-primary uppercase">
-                      {`Para el ${group.label.toLowerCase()}`}
+                      {group.id === 'caja' ? 'Para caja' : `Para el ${group.label.toLowerCase()}`}
                     </span>
                     <h3 className="text-2xl font-bold text-foreground md:text-3xl">{group.title}</h3>
                   </div>

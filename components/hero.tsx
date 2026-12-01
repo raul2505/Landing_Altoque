@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { ArrowRight, CheckCircle2, ChefHat, PlayCircle } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { heroBadges } from '@/data/mock_data'
+import { registrationUrl } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
@@ -25,20 +26,20 @@ export function Hero() {
             id="hero-title"
             className="text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl"
           >
-            Tu restaurante atiende <span className="text-primary">más mesas</span>, sin errores y sin comprar equipos
+            Tu restaurante atiende <span className="text-primary">más mesas</span> con pedidos claros y sin comprar equipos
           </h1>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Tus clientes piden y pagan desde su mesa con un QR, el pedido llega directo a cocina y tu caja cuadra sola.
+            Tus clientes piden desde la mesa o para llevar con un QR. Los pedidos llegan a cocina y tu equipo revisa los cobros desde caja.
           </p>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <a
-              href="#contacto"
+              href={registrationUrl}
               className={cn(
                 buttonVariants(),
                 'h-12 rounded-xl px-6 text-base font-semibold shadow-lg shadow-primary/25 hover:bg-brand',
               )}
             >
-              Prueba gratis 30 días
+              Crear mi restaurante
               <ArrowRight className="size-5" aria-hidden="true" />
             </a>
             <a
@@ -89,7 +90,7 @@ export function Hero() {
           </div>
 
           <div className="absolute -top-4 right-4 rounded-2xl bg-highlight px-4 py-2 text-sm font-bold text-foreground shadow-lg sm:-right-4">
-            Pagado con Yape ✓
+            Yape confirmado por caja ✓
           </div>
         </div>
       </div>

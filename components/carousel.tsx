@@ -69,14 +69,24 @@ export function Carousel() {
                   aria-hidden={index !== current}
                   className="grid w-full shrink-0 items-center gap-6 p-6 md:grid-cols-5 md:gap-10 md:p-10"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-border md:col-span-3">
-                    <Image
-                      src={slide.image}
-                      alt={slide.alt}
-                      fill
-                      sizes="(min-width: 768px) 60vw, 100vw"
-                      className="object-cover"
-                    />
+                  <div
+                    className={cn(
+                      'relative aspect-[4/3] overflow-hidden rounded-2xl shadow-lg ring-1 md:col-span-3',
+                      slide.screenshot ? 'bg-app-canvas ring-app-border' : 'bg-white ring-border',
+                    )}
+                  >
+                    <picture>
+                      {slide.screenshot && (
+                        <source media="(width < 768px)" srcSet={slide.screenshot.mobileImage} />
+                      )}
+                      <Image
+                        src={slide.image}
+                        alt={slide.alt}
+                        fill
+                        sizes="(min-width: 768px) 60vw, 100vw"
+                        className={slide.screenshot ? 'object-contain' : 'object-cover'}
+                      />
+                    </picture>
                   </div>
                   <div className="flex flex-col gap-3 md:col-span-2">
                     <span className="font-heading text-sm font-semibold tracking-wider text-primary uppercase">

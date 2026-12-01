@@ -12,7 +12,7 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   title: 'AlToque | Pedidos y pagos desde la mesa para restaurantes',
   description:
-    'Plataforma web de auto-pedido por QR para restaurantes MYPE de Lima: el pedido llega directo a cocina, el mesero atiende mejor y tu caja cuadra sola. Sin comprar equipos.',
+    'Pedidos por QR en mesa y para llevar para restaurantes MYPE de Lima. Conecta al comensal con el mesero, la cocina y la caja. Sin comprar equipos.',
   generator: 'v0.app',
   icons: {
     icon: [

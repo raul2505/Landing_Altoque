@@ -3,6 +3,7 @@ import {
   BadgeCheck,
   BarChart3,
   Bell,
+  Box,
   Brain,
   CalendarDays,
   ChefHat,
@@ -22,6 +23,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   SplitSquareHorizontal,
+  Star,
   Store,
   Timer,
   TrendingUp,
@@ -42,6 +44,9 @@ export const navLinks: NavLink[] = [
   { label: 'Solución', href: '#solucion' },
   { label: 'Cómo funciona', href: '#como-funciona' },
   { label: 'Beneficios', href: '#beneficios' },
+  { label: 'Funcionalidades', href: '#funcionalidades' },
+  { label: 'Toqui', href: '#toqui' },
+  { label: 'Seguridad', href: '#seguridad' },
   { label: 'Planes', href: '#planes' },
   { label: 'Preguntas', href: '#preguntas' },
   { label: 'Contacto', href: '#contacto' },
@@ -87,11 +92,6 @@ export const problems: InfoItem[] = [
   },
 ]
 
-export const problemStat = {
-  value: '47.5%',
-  text: 'de los clientes afirma que un pedido cancelado equivale a un cliente perdido.',
-}
-
 export const comparison = {
   japan: {
     title: 'Modelo japonés',
@@ -118,12 +118,12 @@ export type Step = { title: string; description: string; icon: LucideIcon }
 export const steps: Step[] = [
   {
     title: 'Escanea',
-    description: 'El comensal escanea el QR de su mesa, sin descargar nada.',
+    description: 'El comensal escanea el QR de la mesa que habilitó el mesero, sin descargar nada.',
     icon: ScanLine,
   },
   {
     title: 'Pide',
-    description: 'Elige sus platos, personaliza y marca alergias.',
+    description: 'Elige sus platos, marca alergias y puede modificar el pedido antes de pagar.',
     icon: UtensilsCrossed,
   },
   {
@@ -139,7 +139,7 @@ export const steps: Step[] = [
   {
     title: 'Paga',
     description:
-      'Divide la cuenta, deja propina y paga con Yape, Plin o tarjeta.',
+      'Paga con Yape, Plin o tarjeta. Caja confirma los pagos con Yape y Plin.',
     icon: Wallet,
   },
 ]
@@ -149,6 +149,7 @@ export type Slide = {
   description: string
   image: string
   alt: string
+  screenshot?: { mobileImage: string }
 }
 
 export const slides: Slide[] = [
@@ -172,9 +173,10 @@ export const slides: Slide[] = [
   },
   {
     title: 'Vista del dueño',
-    description: 'Ventas del día y cierre de caja automático desde el celular.',
-    image: '/images/vista-dueno.png',
-    alt: 'Mockup del panel del dueño con ventas del día y resumen de caja',
+    description: 'Ventas del día, pedidos, estado de mesas y pagos por método. Captura con datos de demostración.',
+    image: '/images/vista-dueno-demo.webp',
+    alt: 'Panel del dueño de AlToque con las ventas y los pedidos del día',
+    screenshot: { mobileImage: '/images/vista-dueno-demo-360.webp' },
   },
 ]
 
@@ -193,10 +195,11 @@ export const benefits: BenefitGroup[] = [
     title: 'Más control, menos pérdidas',
     icon: Store,
     items: [
-      'Más mesas atendidas en hora punta',
-      'Cero errores de comanda',
-      'Cobros verificados automáticamente',
-      'Caja que cuadra sola',
+      'Sigue la actividad en hora punta',
+      'Personaliza tu panel y exporta los datos a CSV',
+      'Comandas digitales para reducir errores',
+      'Yape y Plin verificados con IA y confirmados por tu caja',
+      'Revisa los cobros y el cierre del día',
       'Control del local desde el celular',
     ],
   },
@@ -206,11 +209,12 @@ export const benefits: BenefitGroup[] = [
     title: 'Pide y paga a su ritmo',
     icon: Users,
     items: [
-      'Pide apenas se sienta',
+      'Pide desde una mesa habilitada o para llevar desde el mostrador',
       'Sigue el estado de su pedido',
-      'Divide la cuenta entre amigos',
+      'Modifica su pedido antes de pagar',
       'Paga con Yape desde la mesa',
-      'Recibe su boleta por WhatsApp',
+      'Recibe su boleta de prueba por correo',
+      'Califica la atención',
     ],
   },
   {
@@ -221,9 +225,19 @@ export const benefits: BenefitGroup[] = [
     items: [
       'Menos carreras entre sala y cocina',
       'Panel de mesas siempre actualizado',
-      'Confirmación de pedidos con un toque',
-      'Propina directa a su Yape',
+      'Habilita cada mesa antes de recibir pedidos',
       'Rol de anfitrión, no de tomador de pedidos',
+    ],
+  },
+  {
+    id: 'caja',
+    label: 'Caja',
+    title: 'Revisa los cobros en un solo panel',
+    icon: Wallet,
+    items: [
+      'Registra cobros en efectivo y con tarjeta',
+      'Confirma Yape y Plin con la ayuda de Toqui',
+      'Cierra las cuentas y revisa el cuadre del día',
     ],
   },
 ]
@@ -241,16 +255,16 @@ export const features: Feature[] = [
   {
     id: 'carta-qr',
     title: 'Carta QR sin app',
-    description: 'El comensal abre la carta desde su navegador con solo escanear el QR de la mesa.',
-    tags: ['qr', 'menu', 'carta', 'navegador', 'sin descarga'],
+    description: 'Escanea el QR de la mesa para pedir ahí o el QR del mostrador para pedir para llevar. Los pedidos para llevar se pagan antes de pasar a cocina.',
+    tags: ['qr', 'menu', 'carta', 'navegador', 'mesa', 'para llevar', 'mostrador'],
     icon: QrCode,
   },
   {
-    id: 'pedido-grupal',
-    title: 'Pedido grupal',
-    description: 'Toda la mesa agrega platos a un mismo pedido desde sus propios celulares.',
-    tags: ['grupo', 'amigos', 'familia', 'compartido', 'mesa'],
-    icon: Users,
+    id: 'editar-pedido',
+    title: 'Modifica tu pedido antes de pagar',
+    description: 'El comensal puede cambiar su pedido antes de hacer el pago.',
+    tags: ['editar', 'cambiar', 'modificar', 'pedido', 'pago'],
+    icon: Receipt,
   },
   {
     id: 'personalizacion',
@@ -261,15 +275,15 @@ export const features: Feature[] = [
   },
   {
     id: 'kds',
-    title: 'Pantalla de cocina (KDS)',
-    description: 'Los pedidos llegan al instante a una pantalla en cocina, ordenados por tiempo.',
+    title: 'Cocina por plato y modo TV',
+    description: 'Cocina ve los avisos de alergias, cambia o deshace el estado de cada plato y puede usar el modo TV. Las bebidas envasadas pasan solas a «listo».',
     tags: ['cocina', 'kds', 'chef', 'comanda', 'pantalla', 'tiempo real'],
     icon: ChefHat,
   },
   {
     id: 'panel-mesero',
     title: 'Panel del mesero',
-    description: 'Estado de todas las mesas y avisos cuando un plato está listo para servir.',
+    description: 'El mesero habilita la mesa antes de que entren pedidos. Una foto del QR de una mesa cerrada no sirve para pedir. El panel avisa cuando un plato está listo.',
     tags: ['mesero', 'mesas', 'avisos', 'notificaciones', 'servir'],
     icon: LayoutGrid,
   },
@@ -281,60 +295,88 @@ export const features: Feature[] = [
     icon: Handshake,
   },
   {
-    id: 'division-cuenta',
-    title: 'División de cuenta',
-    description: 'Cada persona paga lo suyo o dividen en partes iguales, sin calculadora.',
-    tags: ['dividir', 'cuenta', 'split', 'pagar', 'partes'],
-    icon: SplitSquareHorizontal,
-  },
-  {
-    id: 'propina',
-    title: 'Propina digital',
-    description: 'El comensal deja propina al pagar y llega directo al Yape del mesero.',
-    tags: ['propina', 'mesero', 'yape', 'tip'],
-    icon: CircleDollarSign,
-  },
-  {
     id: 'pagos',
     title: 'Pago con Yape/Plin/tarjeta',
-    description: 'Cobra desde la mesa con los medios de pago que ya usan tus clientes.',
+    description: 'Cobra desde la mesa. Los pagos con tarjeta se confirman cuando avisa el procesador de pagos.',
     tags: ['pago', 'yape', 'plin', 'tarjeta', 'visa', 'cobro'],
     icon: CreditCard,
   },
   {
     id: 'pago-verificado',
-    title: 'Pago verificado',
-    description: 'Cada pago se confirma automáticamente. Adiós a las capturas falsas.',
+    title: 'Yape y Plin verificados con IA y confirmados por tu caja',
+    description: 'El cliente sube su captura, Toqui lee el monto y el número de operación, y caja confirma con un toque. El sistema rechaza números de operación repetidos.',
     tags: ['verificado', 'fraude', 'captura', 'seguridad', 'yape'],
     icon: BadgeCheck,
   },
   {
     id: 'boleta',
-    title: 'Boleta electrónica SUNAT',
-    description: 'Emite boletas y facturas electrónicas y envíalas por WhatsApp al cliente.',
-    tags: ['sunat', 'boleta', 'factura', 'comprobante', 'whatsapp'],
+    title: 'Boletas electrónicas en modo de prueba',
+    description: 'Las boletas de prueba se envían por correo. La emisión ante SUNAT se activa al salir a producción.',
+    tags: ['sunat', 'boleta', 'comprobante', 'correo'],
     icon: Receipt,
   },
   {
-    id: 'menu-dia',
-    title: 'Menú del día y platos agotados',
-    description: 'Actualiza el menú del día y oculta platos agotados en segundos.',
-    tags: ['menu del dia', 'agotado', 'stock', 'carta', 'ejecutivo'],
+    id: 'panel-caja',
+    title: 'Panel de caja',
+    description: 'Registra cobros en efectivo y con tarjeta, confirma Yape y Plin, cierra cuentas y revisa el cuadre del día.',
+    tags: ['caja', 'efectivo', 'tarjeta', 'yape', 'plin', 'cierre', 'cuadre'],
+    icon: Wallet,
+  },
+  {
+    id: 'stock-dia',
+    title: 'Stock del día y platos agotados',
+    description: 'El dueño fija cuántas porciones hay. Al acabarse, el plato se bloquea solo.',
+    tags: ['stock del dia', 'agotado', 'stock', 'carta', 'porciones'],
     icon: CalendarDays,
   },
   {
     id: 'panel-dueno',
-    title: 'Panel del dueño',
-    description: 'Ventas, platos más pedidos y cierre de caja desde tu celular.',
-    tags: ['dueno', 'ventas', 'reportes', 'caja', 'cierre', 'dashboard'],
+    title: 'Panel personalizable del dueño',
+    description: 'Consulta ventas, pedidos, ticket promedio, hora pico, tiempos de atención y un mapa de calor de mesas. Elige qué ver y exporta los datos a CSV.',
+    tags: ['dueno', 'ventas', 'reportes', 'dashboard', 'hora pico', 'csv', 'mapa de calor'],
     icon: BarChart3,
   },
   {
-    id: 'offline',
-    title: 'Funciona sin conexión',
-    description: 'Si se cae el internet, los pedidos se guardan y se sincronizan al volver.',
-    tags: ['offline', 'internet', 'conexion', 'sin conexion', 'sincronizar'],
+    id: 'demanda',
+    title: 'Predicción de demanda por plato',
+    description: 'Consulta cuánto se espera vender de cada plato y recibe una sugerencia de porciones para el día.',
+    tags: ['demanda', 'prediccion', 'stock', 'porciones', 'ventas'],
+    icon: TrendingUp,
+  },
+  {
+    id: 'plano',
+    title: 'Plano de mesas en 3D y códigos QR',
+    description: 'Organiza las mesas en el plano 3D y genera sus códigos QR desde el panel.',
+    tags: ['plano', 'mesas', '3d', 'qr'],
+    icon: Box,
+  },
+  {
+    id: 'equipo',
+    title: 'Gestión del equipo y sus accesos',
+    description: 'Invita al personal y asígnale el rol de administrador, mesero, cocina o caja. Cada persona entra solo a su panel.',
+    tags: ['equipo', 'personal', 'roles', 'accesos', 'administrador'],
+    icon: Users,
+  },
+  {
+    id: 'calificacion',
+    title: 'Calificación de la atención',
+    description: 'El cliente puede calificar la atención que recibió en el restaurante.',
+    tags: ['calificar', 'calificacion', 'opiniones', 'atencion', 'cliente'],
+    icon: Star,
+  },
+  {
+    id: 'reconexion',
+    title: 'Recuperación al volver la conexión',
+    description: 'Si se corta la señal, la pantalla conserva lo último que mostró y se actualiza sola al volver. Si reintentas, el pedido no se duplica.',
+    tags: ['internet', 'conexion', 'sin internet', 'reintento', 'senal'],
     icon: WifiOff,
+  },
+  {
+    id: 'toqui',
+    title: 'Toqui, tu asistente con IA',
+    description: 'Responde preguntas sobre tu restaurante, ayuda a meseros y cocina con la voz, y lee capturas de Yape y Plin para caja.',
+    tags: ['toqui', 'ia', 'asistente', 'voz', 'captura', 'dashboard'],
+    icon: Brain,
   },
   {
     id: 'inventario',
@@ -345,11 +387,19 @@ export const features: Feature[] = [
     comingSoon: true,
   },
   {
-    id: 'recomendaciones',
-    title: 'Recomendaciones inteligentes',
-    description: 'Sugiere bebidas y postres según lo que pide cada mesa.',
-    tags: ['recomendaciones', 'sugerencias', 'ia', 'ventas cruzadas'],
-    icon: Brain,
+    id: 'division-cuenta',
+    title: 'División de cuenta',
+    description: 'Repartir el importe de una cuenta entre varias personas.',
+    tags: ['dividir', 'cuenta', 'pagar', 'partes'],
+    icon: SplitSquareHorizontal,
+    comingSoon: true,
+  },
+  {
+    id: 'propina',
+    title: 'Propina digital',
+    description: 'Dejar una propina al pagar.',
+    tags: ['propina', 'mesero'],
+    icon: CircleDollarSign,
     comingSoon: true,
   },
 ]
@@ -404,8 +454,8 @@ export const impactGoals: InfoItem[] = [
   },
   {
     value: '0',
-    title: 'Pagos sin verificar',
-    description: 'Todos los cobros digitales confirmados automáticamente.',
+    title: 'Pagos digitales sin revisión',
+    description: 'La tarjeta se confirma desde el procesador. Para Yape y Plin, la IA lee la captura y caja confirma el pago.',
     icon: ShieldCheck,
   },
 ]
@@ -437,20 +487,17 @@ export const plans: Plan[] = [
     featured: true,
     features: [
       'Todo lo del plan Básico',
-      'Panel del mesero y propina digital',
-      'División de cuenta',
-      'Boleta electrónica SUNAT',
+      'Panel del mesero',
+      'Boletas electrónicas en modo de prueba por correo. La emisión ante SUNAT se activa al salir a producción.',
       'Panel del dueño',
     ],
   },
   {
     name: 'Plus',
     price: 119,
-    tables: 'Más de 25 mesas o varios locales',
+    tables: 'Más de 25 mesas',
     features: [
       'Todo lo del plan MYPE',
-      'Gestión de varios locales',
-      'Reportes consolidados',
       'Soporte prioritario',
     ],
   },
@@ -467,19 +514,19 @@ export const faqs = [
   },
   {
     q: '¿Qué pasa si se cae el internet?',
-    a: 'AlToque guarda los pedidos en el dispositivo y los sincroniza automáticamente cuando vuelve la conexión, para que la cocina no se detenga.',
+    a: 'La pantalla conserva lo último que mostró y se actualiza sola cuando vuelve la conexión. Si reintentas enviar un pedido, no se duplica.',
   },
   {
     q: '¿Y si un cliente no quiere usar el QR?',
     a: 'Con el modo mixto, el mesero toma el pedido desde su panel como siempre y llega a cocina igual de rápido.',
   },
   {
-    q: '¿Cómo recibe la propina el mesero?',
-    a: 'El comensal elige el monto al pagar y la propina se transfiere directamente al Yape del mesero que lo atendió.',
+    q: '¿Cómo se confirman los pagos con Yape o Plin?',
+    a: 'El cliente sube su captura, Toqui lee el monto y el número de operación, y caja confirma el pago con un toque. El sistema rechaza números de operación repetidos.',
   },
   {
     q: '¿Emite boletas SUNAT?',
-    a: 'Sí. En los planes MYPE y Plus se emiten boletas y facturas electrónicas y se envían al cliente por WhatsApp.',
+    a: 'Hoy se generan boletas electrónicas en modo de prueba y se envían por correo. La emisión ante SUNAT se activa al salir a producción.',
   },
   {
     q: '¿Cuánto demora la puesta en marcha?',
@@ -496,6 +543,6 @@ export const tableOptions = ['1 a 5', '6 a 10', '11 a 25', 'Más de 25']
 export const odsInfo = {
   title: 'Trabajo decente y crecimiento económico',
   description:
-    'AlToque impulsa la productividad de las MYPE gastronómicas mediante tecnología accesible (meta 8.2) y mejora las condiciones del personal de sala con menos carga operativa y propinas directas (meta 8.3).',
+    'AlToque apoya la productividad de las MYPE gastronómicas con tecnología accesible (meta 8.2) y facilita la organización del trabajo en el restaurante (meta 8.3).',
   icon: TrendingUp,
 }

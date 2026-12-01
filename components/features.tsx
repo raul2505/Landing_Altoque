@@ -10,7 +10,7 @@ import { features } from '@/data/mock_data'
 import { searchBM25 } from '@/lib/search'
 
 const SEARCH_DELAY_MS = 450
-const SUGGESTIONS = ['propina', 'sunat', 'sin internet', 'yape', 'cocina']
+const SUGGESTIONS = ['Toqui', 'sunat', 'sin internet', 'yape', 'cocina']
 
 export function FeaturesSection() {
   const [query, setQuery] = useState('')
@@ -56,7 +56,7 @@ export function FeaturesSection() {
             onChange={setQuery}
             onSubmit={() => runSearch(query)}
             onClear={clearSearch}
-            placeholder="Busca una funcionalidad... (ej. propina, cocina, boleta)"
+            placeholder="Busca por Toqui, cocina o boleta"
           />
           <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
             <span className="text-muted-foreground">Prueba con:</span>
