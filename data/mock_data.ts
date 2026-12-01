@@ -149,6 +149,7 @@ export type Slide = {
   description: string
   image: string
   alt: string
+  screenshot?: { mobileImage: string }
 }
 
 export const slides: Slide[] = [
@@ -172,9 +173,10 @@ export const slides: Slide[] = [
   },
   {
     title: 'Vista del dueño',
-    description: 'Ventas del día y métricas del restaurante desde el celular.',
-    image: '/images/vista-dueno.png',
-    alt: 'Mockup del panel del dueño con ventas del día y resumen de caja',
+    description: 'Ventas del día, pedidos, estado de mesas y pagos por método. Captura con datos de demostración.',
+    image: '/images/vista-dueno-demo.webp',
+    alt: 'Panel del dueño de AlToque con las ventas y los pedidos del día',
+    screenshot: { mobileImage: '/images/vista-dueno-demo-360.webp' },
   },
 ]
 
