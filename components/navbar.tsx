@@ -34,7 +34,7 @@ export function Navbar() {
         'sticky top-0 z-50 w-full border-b transition-colors duration-300',
         scrolled || open
           ? 'border-border bg-white/90 backdrop-blur-md'
-          : 'border-transparent bg-cream/70 backdrop-blur-sm',
+          : 'border-transparent bg-background/70 backdrop-blur-sm',
       )}
     >
       <nav

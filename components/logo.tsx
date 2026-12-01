@@ -13,7 +13,7 @@ export function Logo({ className, inverted = false }: { className?: string; inve
           inverted ? 'text-white' : 'text-brand',
         )}
       >
-        Al<span className={inverted ? 'text-highlight' : 'text-primary'}>Toque</span>
+        Al<span className={inverted ? 'text-turquoise' : 'text-primary'}>Toque</span>
       </span>
     </span>
   )

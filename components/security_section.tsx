@@ -16,7 +16,7 @@ export function SecuritySection() {
       <div className="mx-auto max-w-3xl px-4 md:px-6">
         <SectionHeading id="seguridad-title" eyebrow="Seguridad" title="Protege tus pedidos y cobros" />
         <Reveal>
-          <ul className="grid gap-3 rounded-3xl bg-cream p-6 text-base font-medium text-foreground md:p-8">
+          <ul className="grid gap-3 rounded-3xl bg-background p-6 text-base font-medium text-foreground md:p-8">
             {protections.map((protection) => (
               <li key={protection} className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />

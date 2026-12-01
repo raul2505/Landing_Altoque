@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 export function PlansSection() {
   return (
-    <section id="planes" aria-labelledby="planes-title" className="scroll-mt-16 bg-cream py-20 md:py-28">
+    <section id="planes" aria-labelledby="planes-title" className="scroll-mt-16 bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading
           id="planes-title"
@@ -18,7 +18,7 @@ export function PlansSection() {
         />
 
         <Reveal className="mb-10 flex justify-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-highlight px-5 py-2.5 text-sm font-bold text-foreground shadow-md md:text-base">
+          <p className="inline-flex items-center gap-2 rounded-full bg-turquoise px-5 py-2.5 text-sm font-bold text-foreground shadow-md md:text-base">
             <Gift className="size-5" aria-hidden="true" />
             Primeros 30 días gratis en cualquier plan
           </p>
@@ -36,19 +36,19 @@ export function PlansSection() {
                 )}
               >
                 {plan.featured ? (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-highlight px-4 py-1 text-xs font-bold tracking-wider text-foreground uppercase shadow">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-turquoise px-4 py-1 text-xs font-bold tracking-wider text-foreground uppercase shadow">
                     Plan destacado
                   </span>
                 ) : null}
                 <div className="flex flex-col gap-1">
                   <h3 className="text-2xl font-bold">{`Plan ${plan.name}`}</h3>
-                  <p className={cn('text-sm', plan.featured ? 'text-white/80' : 'text-muted-foreground')}>
+                  <p className={cn('text-sm', plan.featured ? 'text-accent' : 'text-muted-foreground')}>
                     {plan.tables}
                   </p>
                 </div>
                 <p className="flex items-baseline gap-1">
                   <span className="font-heading text-5xl font-extrabold tracking-tight">{`S/ ${plan.price}`}</span>
-                  <span className={cn('text-base', plan.featured ? 'text-white/80' : 'text-muted-foreground')}>/mes</span>
+                  <span className={cn('text-base', plan.featured ? 'text-accent' : 'text-muted-foreground')}>/mes</span>
                 </p>
                 <ul className="flex flex-1 flex-col gap-3">
                   {plan.features.map((feature) => (
@@ -70,7 +70,7 @@ export function PlansSection() {
                   className={cn(
                     buttonVariants({ variant: plan.featured ? 'secondary' : 'default' }),
                     'h-12 rounded-xl text-base font-semibold',
-                    plan.featured ? 'bg-white text-primary hover:bg-cream' : 'hover:bg-brand',
+                    plan.featured ? 'bg-white text-primary hover:bg-background' : 'hover:bg-brand',
                   )}
                 >
                   Crear mi restaurante

@@ -92,7 +92,7 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-16 bg-cream py-20 md:py-28">
+    <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-16 bg-background py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 md:px-6 lg:grid-cols-5 lg:gap-14">
         <div className="flex flex-col gap-5 lg:col-span-2 lg:pt-6">
           <span className="w-fit rounded-full bg-accent px-3 py-1 text-sm font-semibold tracking-wide text-primary uppercase">
@@ -208,7 +208,7 @@ export function ContactForm() {
               </Field>
               <Field id="whatsapp" label="WhatsApp" error={errors.whatsapp} className="sm:col-span-2">
                 <div className="flex">
-                  <span className="inline-flex h-11 items-center rounded-l-lg border border-r-0 border-input bg-cream px-3 text-sm font-medium text-muted-foreground">
+                  <span className="inline-flex h-11 items-center rounded-l-lg border border-r-0 border-input bg-background px-3 text-sm font-medium text-muted-foreground">
                     +51
                   </span>
                   <Input

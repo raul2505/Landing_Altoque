@@ -31,10 +31,10 @@ export function ProblemSection() {
         <Reveal className="mt-10">
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-brand p-8 text-center text-white md:flex-row md:gap-8 md:p-10 md:text-left">
             <span className="inline-flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10">
-              <TrendingDown className="size-7 text-highlight" aria-hidden="true" />
+              <TrendingDown className="size-7 text-turquoise" aria-hidden="true" />
             </span>
             <p className="text-pretty text-lg leading-relaxed md:text-xl">
-              <strong className="font-heading text-3xl font-bold text-highlight md:text-4xl">
+              <strong className="font-heading text-3xl font-bold text-turquoise md:text-4xl">
                 En hora punta
               </strong>{' '}
               una comanda perdida retrasa la atención de toda la mesa.

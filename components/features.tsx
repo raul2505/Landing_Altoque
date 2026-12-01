@@ -68,7 +68,7 @@ export function FeaturesSection() {
                   setQuery(suggestion)
                   runSearch(suggestion)
                 }}
-                className="rounded-full bg-cream px-3 py-1 font-medium text-brand ring-1 ring-border transition-colors hover:bg-accent"
+                className="rounded-full bg-background px-3 py-1 font-medium text-brand ring-1 ring-border transition-colors hover:bg-accent"
               >
                 {suggestion}
               </button>
@@ -109,7 +109,7 @@ export function FeaturesSection() {
                     description={feature.description}
                     icon={feature.icon}
                     badge={feature.comingSoon ? 'Próximamente' : undefined}
-                    className={feature.comingSoon ? 'border-dashed bg-cream/60' : undefined}
+                    className={feature.comingSoon ? 'border-dashed bg-background/60' : undefined}
                   />
                 </li>
               ))}

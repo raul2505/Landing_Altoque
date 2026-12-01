@@ -10,11 +10,11 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="relative scroll-mt-16 overflow-hidden bg-gradient-to-b from-cream via-cream to-white"
+      className="relative scroll-mt-16 overflow-hidden bg-gradient-to-b from-background via-background to-white"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-0 size-[32rem] rounded-full bg-highlight/20 blur-3xl"
+        className="pointer-events-none absolute -top-32 right-0 size-[32rem] rounded-full bg-turquoise/20 blur-3xl"
       />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-12 pb-16 md:px-6 md:pt-20 md:pb-24 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col items-start gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -89,7 +89,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="absolute -top-4 right-4 rounded-2xl bg-highlight px-4 py-2 text-sm font-bold text-foreground shadow-lg sm:-right-4">
+          <div className="absolute -top-4 right-4 rounded-2xl bg-success px-4 py-2 text-sm font-bold text-white shadow-lg sm:-right-4">
             Yape confirmado por caja ✓
           </div>
         </div>

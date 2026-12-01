@@ -8,7 +8,7 @@ import { benefits } from '@/data/mock_data'
 
 export function BenefitsSection() {
   return (
-    <section id="beneficios" aria-labelledby="beneficios-title" className="scroll-mt-16 bg-cream py-20 md:py-28">
+    <section id="beneficios" aria-labelledby="beneficios-title" className="scroll-mt-16 bg-background py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-4 md:px-6">
         <SectionHeading
           id="beneficios-title"
@@ -47,7 +47,7 @@ export function BenefitsSection() {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-3 rounded-xl bg-cream px-4 py-3 text-base font-medium text-foreground"
+                        className="flex items-start gap-3 rounded-xl bg-background px-4 py-3 text-base font-medium text-foreground"
                       >
                         <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden="true" />
                         {item}

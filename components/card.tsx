@@ -13,7 +13,7 @@ type CardProps = {
 
 const toneStyles = {
   default: 'bg-accent text-primary',
-  warning: 'bg-highlight/20 text-brand',
+  warning: 'bg-warning/20 text-warning-foreground',
   positive: 'bg-success/10 text-success',
 } as const
 
@@ -29,7 +29,7 @@ export function Card({
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-[0_1px_2px_rgba(124,45,18,0.04),0_8px_24px_-12px_rgba(124,45,18,0.15)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_2px_4px_rgba(124,45,18,0.06),0_18px_36px_-16px_rgba(124,45,18,0.3)]',
+        'group relative flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover',
         className,
       )}
     >
@@ -43,7 +43,7 @@ export function Card({
           <Icon className="size-6" aria-hidden="true" />
         </span>
         {badge ? (
-          <span className="rounded-full bg-highlight px-2.5 py-1 text-xs font-semibold text-foreground">
+          <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-brand">
             {badge}
           </span>
         ) : null}
