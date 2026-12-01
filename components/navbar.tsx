@@ -50,7 +50,7 @@ export function Navbar() {
             <li key={link.href}>
               <a
                 href={link.href}
-                className="block rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-brand focus-visible:outline-2 focus-visible:outline-primary"
+                className="block rounded-lg px-1 py-2 text-sm font-medium whitespace-nowrap text-foreground/80 transition-colors hover:bg-accent hover:text-brand focus-visible:outline-2 focus-visible:outline-primary"
               >
                 {link.label}
               </a>
@@ -69,7 +69,7 @@ export function Navbar() {
             href={registrationUrl}
             className={cn(
               buttonVariants(),
-              'hidden h-10 rounded-xl px-4 font-semibold shadow-sm hover:bg-brand sm:inline-flex',
+              'hidden h-10 rounded-xl px-3 font-semibold shadow-sm hover:bg-brand sm:inline-flex',
             )}
           >
             Crear mi restaurante
