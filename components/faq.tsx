@@ -16,7 +16,7 @@ export function FaqSection() {
               <AccordionItem
                 key={faq.q}
                 value={`faq-${index}`}
-                className="rounded-2xl border border-border bg-cream/60 px-5 not-last:border-b data-open:bg-white data-open:shadow-md"
+                className="rounded-2xl border border-border bg-background/60 px-5 not-last:border-b data-open:bg-white data-open:shadow-md"
               >
                 <AccordionTrigger className="py-5 text-left text-base font-semibold text-foreground hover:no-underline md:text-lg">
                   {faq.q}

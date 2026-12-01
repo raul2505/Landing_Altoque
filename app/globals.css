@@ -4,19 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-app-blue: #096b9c;
-  --color-app-canvas: #f1fafd;
-  --color-app-border: #d5e3eb;
-}
-
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --color-brand: var(--brand);
   --color-success: var(--success);
-  --color-highlight: var(--highlight);
-  --color-cream: var(--cream);
+  --color-turquoise: var(--turquoise);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -35,6 +31,10 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--foreground) 15%, transparent);
+  --shadow-card-hover: 0 2px 4px color-mix(in srgb, var(--foreground) 6%, transparent),
+    0 18px 36px -16px color-mix(in srgb, var(--foreground) 30%, transparent);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -46,29 +46,34 @@
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #1f2937;
+
+  /* Costa azul */
+  --background: #f1fafd;
+  --foreground: #102e46;
   --card: #ffffff;
-  --card-foreground: #1f2937;
-  --popover: #ffffff;
-  --popover-foreground: #1f2937;
-  --primary: #c2410c;
-  --primary-foreground: #ffffff;
-  --secondary: #fff7ed;
-  --secondary-foreground: #7c2d12;
-  --muted: #fff7ed;
-  --muted-foreground: #4b5563;
-  --accent: #ffedd5;
-  --accent-foreground: #7c2d12;
-  --destructive: #b91c1c;
-  --border: #f1e1d0;
-  --input: #e7d3bf;
-  --ring: #c2410c;
+  --primary: #096b9c;
+  --brand: #075477;
+  --turquoise: #20b7ae;
+  --accent: #e4f4fc;
+  --muted-foreground: #4d6575;
+  --border: #d5e3eb;
+  --success: #08766c;
+  --warning: #d9902f;
+  --warning-foreground: #70470f;
+  --destructive: #a92f35;
+  --info: #2696d2;
+
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary-foreground: var(--card);
+  --secondary: var(--accent);
+  --secondary-foreground: var(--brand);
+  --muted: var(--background);
+  --accent-foreground: var(--brand);
+  --input: color-mix(in srgb, var(--muted-foreground) 72%, var(--border));
+  --ring: var(--primary);
   --radius: 0.75rem;
-  --brand: #7c2d12;
-  --success: #15803d;
-  --highlight: #f59e0b;
-  --cream: #fff7ed;
 }
 
 @layer base {

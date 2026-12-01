@@ -35,10 +35,10 @@ export function ImpactSection() {
                 <span className="text-[0.65rem] font-bold tracking-wider uppercase">ODS</span>
                 <span className="font-heading text-3xl leading-none font-extrabold">8</span>
               </span>
-              <OdsIcon className="size-10 text-highlight md:hidden" aria-hidden="true" />
+              <OdsIcon className="size-10 text-turquoise md:hidden" aria-hidden="true" />
             </div>
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-semibold tracking-wider text-highlight uppercase">
+              <span className="text-sm font-semibold tracking-wider text-accent uppercase">
                 Objetivo de Desarrollo Sostenible
               </span>
               <h3 className="text-2xl font-bold md:text-3xl">{odsInfo.title}</h3>

@@ -8,7 +8,7 @@ export function SolutionSection() {
     <section
       id="solucion"
       aria-labelledby="solucion-title"
-      className="scroll-mt-16 bg-gradient-to-b from-white to-cream py-20 md:py-28"
+      className="scroll-mt-16 bg-gradient-to-b from-white to-background py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <SectionHeading
@@ -40,7 +40,7 @@ export function SolutionSection() {
 
           <Reveal delay={100}>
             <div className="relative flex h-full flex-col gap-6 overflow-hidden rounded-3xl bg-primary p-6 text-primary-foreground shadow-xl shadow-primary/25 md:p-8">
-              <div aria-hidden="true" className="absolute -right-16 -bottom-16 size-48 rounded-full bg-highlight/30 blur-2xl" />
+              <div aria-hidden="true" className="absolute -right-16 -bottom-16 size-48 rounded-full bg-turquoise/30 blur-2xl" />
               <div className="relative flex items-center gap-3">
                 <span className="inline-flex size-11 items-center justify-center rounded-xl bg-white font-heading text-lg font-bold text-primary">
                   PE
@@ -50,7 +50,7 @@ export function SolutionSection() {
               <ul className="relative flex flex-col gap-4">
                 {comparison.altoque.points.map((point) => (
                   <li key={point} className="flex items-start gap-3 text-base font-medium">
-                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-highlight" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
                     {point}
                   </li>
                 ))}
@@ -61,7 +61,7 @@ export function SolutionSection() {
 
         <Reveal className="mt-10">
           <figure className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-            <Quote className="size-10 text-highlight" aria-hidden="true" />
+            <Quote className="size-10 text-primary" aria-hidden="true" />
             <blockquote className="font-heading text-2xl font-semibold leading-snug text-balance text-brand md:text-3xl">
               {comparison.quote}
             </blockquote>

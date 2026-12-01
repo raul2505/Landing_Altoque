@@ -21,7 +21,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-white/80 transition-colors hover:text-highlight focus-visible:text-highlight focus-visible:outline-none"
+                    className="rounded text-sm text-white/80 transition-colors hover:text-turquoise focus-visible:text-turquoise focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
                   >
                     {link.label}
                   </a>
@@ -38,7 +38,7 @@ export function Footer() {
           </p>
           <a
             href="https://github.com/alexcrisdev/altoque"
-            className="rounded text-sm text-white/80 underline underline-offset-4 transition-colors hover:text-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
+            className="rounded text-sm text-white/80 underline underline-offset-4 transition-colors hover:text-turquoise focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turquoise"
           >
             Código de AlToque en GitHub
           </a>

@@ -4,7 +4,7 @@ import { steps } from '@/data/mock_data'
 
 export function HowItWorks() {
   return (
-    <section id="como-funciona" aria-labelledby="como-funciona-title" className="scroll-mt-16 bg-cream py-20 md:py-28">
+    <section id="como-funciona" aria-labelledby="como-funciona-title" className="scroll-mt-16 bg-background py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-6">
         <SectionHeading
           id="como-funciona-title"
@@ -27,9 +27,9 @@ export function HowItWorks() {
             return (
               <li key={step.title} className="relative">
                 <Reveal delay={index * 100} className="flex gap-5 lg:flex-col lg:items-center lg:text-center">
-                  <span className="relative z-10 inline-flex size-16 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/30 ring-4 ring-cream">
+                  <span className="relative z-10 inline-flex size-16 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/30 ring-4 ring-background">
                     <Icon className="size-7" aria-hidden="true" />
-                    <span className="absolute -top-2 -right-2 inline-flex size-6 items-center justify-center rounded-full bg-highlight text-xs font-bold text-foreground">
+                    <span className="absolute -top-2 -right-2 inline-flex size-6 items-center justify-center rounded-full bg-turquoise text-xs font-bold text-foreground">
                       {index + 1}
                     </span>
                   </span>

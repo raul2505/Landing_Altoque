@@ -149,34 +149,34 @@ export type Slide = {
   description: string
   image: string
   alt: string
-  screenshot?: { mobileImage: string }
+  mobileImage?: string
 }
 
 export const slides: Slide[] = [
   {
     title: 'Vista del comensal',
-    description: 'Carta digital con fotos y el pedido armado desde el celular.',
-    image: '/images/vista-comensal.png',
-    alt: 'Mockup de la carta digital de AlToque en un celular con platos peruanos',
+    description: 'Carta digital por categorías y pedido desde el celular.',
+    image: '/images/vista-comensal-demo.webp',
+    alt: 'Carta de demostración de AlToque con categorías y platos de ceviche',
   },
   {
     title: 'Vista del mesero',
     description: 'Panel de mesas con el estado de cada pedido en tiempo real.',
-    image: '/images/vista-mesero.png',
-    alt: 'Mockup del panel de mesas del mesero con estados por colores',
+    image: '/images/vista-mesero-demo.webp',
+    alt: 'Panel de demostración del mesero con el aviso de un pedido nuevo y mesas que requieren atención',
   },
   {
     title: 'Vista de cocina',
-    description: 'Pedidos en pantalla, ordenados por llegada y con alergias visibles.',
-    image: '/images/vista-cocina.png',
-    alt: 'Mockup de la pantalla de cocina con comandas digitales y temporizadores',
+    description: 'Pedidos por estado en modo TV, con tiempos de espera y avisos de alergias.',
+    image: '/images/vista-cocina-demo.webp',
+    alt: 'Modo TV de la cocina de demostración con pedidos en preparación y una alerta de alergia',
   },
   {
     title: 'Vista del dueño',
     description: 'Ventas del día, pedidos, estado de mesas y pagos por método. Captura con datos de demostración.',
     image: '/images/vista-dueno-demo.webp',
     alt: 'Panel del dueño de AlToque con las ventas y los pedidos del día',
-    screenshot: { mobileImage: '/images/vista-dueno-demo-360.webp' },
+    mobileImage: '/images/vista-dueno-demo-360.webp',
   },
 ]
 
